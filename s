@@ -61,4 +61,8 @@ foreach ($p in $paths) {
     Check-Key (Convert-Path $p)
 }
 
-# Script bittiğinde pencere otomatik kapanır
+# En sona Iaaa yaz
+Write-Host "`nIaaa" -ForegroundColor Magenta
+
+# Script bittiğinde pencere otomatik kapanır (opsiyonel olarak bekleme ekleyebilirsin)
+# Start-Sleep -Seconds 2  # İstersen sonucu görmek için bu satırı aktif et
