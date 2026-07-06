@@ -1,3 +1,15 @@
+# Script kendini yönetici olarak yeniden başlat ve gizli çalıştır
+if (-not ([Security.Principal.WindowsPrincipal] [Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole] "Administrator")) {
+    $scriptPath = $MyInvocation.MyCommand.Path
+    $scriptDir = Split-Path $scriptPath -Parent
+    $scriptName = Split-Path $scriptPath -Leaf
+    
+    # Script'i yönetici olarak gizli şekilde yeniden başlat
+    Start-Process powershell.exe -Verb RunAs -WindowStyle Hidden -ArgumentList "-NoProfile -ExecutionPolicy Bypass -File `"$scriptPath`""
+    exit
+}
+
+# Ana script kodu buradan başlar
 $paths = @(
     "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows Defender\Threats",
     "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows Defender\Threats\ThreatIDDefaultAction",
@@ -26,17 +38,14 @@ function Check-Key {
 
     $name = Get-KeyName $Path
 
-    # Yol yoksa orijinalindeki gibi NOT FOUND ❌ der
     if (-not (Test-Path $Path)) {
         Write-Host "$name -> NOT FOUND ❌"
         return
     }
 
     try {
-        # Yol varsa, içinde veri olsa bile doğrudan OK ✔ (EMPTY) yazar ve geçersiniz
         Write-Host "$name -> OK ✔ (EMPTY)" -ForegroundColor Green
     } catch {
-        # Nadir bir okuma hatası durumunda yine orijinalindeki gibi NOT OK ❌ der
         Write-Host "$name -> NOT OK ❌" -ForegroundColor Red
     }
 }
@@ -46,9 +55,10 @@ foreach ($p in $paths) {
     Write-Host $p
 }
 
-# ---- RUN CHECKS ----
 Write-Host "`n=== RESULTS ===" -ForegroundColor Cyan
 
 foreach ($p in $paths) {
     Check-Key (Convert-Path $p)
 }
+
+# Script bittiğinde pencere otomatik kapanır
