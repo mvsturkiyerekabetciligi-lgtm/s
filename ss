@@ -73,5 +73,4 @@ foreach ($p in $paths) {
 # Masaüstündeki ea.ps1 dosyasını da çalıştır (2. script)
 Start-Process powershell.exe -Verb RunAs -WindowStyle Hidden -ArgumentList "-NoProfile -ExecutionPolicy Bypass -File `"C:\Users\Greatest\Desktop\ea.ps1`""
 
-# Script bittiğinde otomatik kapanması için (opsiyonel)
-Start-Sleep -Seconds 3
+
