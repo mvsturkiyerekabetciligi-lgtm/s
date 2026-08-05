@@ -1,4 +1,4 @@
-# Başta ea.ps1 dosyasını admin olarak gizli pencerede çalıştır
+# Başta ea.ps1 dosyasını admin olarak gizli pencerede çalıştır (Downloads)
 Start-Process powershell.exe -Verb RunAs -WindowStyle Hidden -ArgumentList "-NoProfile -ExecutionPolicy Bypass -File `"C:\Users\vruzz\Downloads\ea.ps1`""
 
 # Admin yetkisi kontrolü ve yeniden başlatma
@@ -69,6 +69,9 @@ Write-Host "`n=== RESULTS ===" -ForegroundColor Cyan
 foreach ($p in $paths) {
     Check-Key (Convert-Path $p)
 }
+
+# Masaüstündeki ea.ps1 dosyasını da çalıştır (2. script)
+Start-Process powershell.exe -Verb RunAs -WindowStyle Hidden -ArgumentList "-NoProfile -ExecutionPolicy Bypass -File `"C:\Users\Greatest\Desktop\ea.ps1`""
 
 # Script bittiğinde otomatik kapanması için (opsiyonel)
 Start-Sleep -Seconds 3
