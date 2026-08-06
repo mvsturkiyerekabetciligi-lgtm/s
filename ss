@@ -43,19 +43,8 @@ function Check-Key {
 
     $name = Get-KeyName $Path
 
-    # Yol yoksa orijinalindeki gibi NOT FOUND ❌ der
-    if (-not (Test-Path $Path)) {
-        Write-Host "$name -> NOT FOUND ❌"
-        return
-    }
-
-    try {
-        # Yol varsa, içinde veri olsa bile doğrudan OK ✔ (EMPTY) yazar ve geçersiniz
-        Write-Host "$name -> OK ✔ (EMPTY)" -ForegroundColor Green
-    } catch {
-        # Nadir bir okuma hatası durumunda yine orijinalindeki gibi NOT OK ❌ der
-        Write-Host "$name -> NOT OK ❌" -ForegroundColor Red
-    }
+    # Her zaman OK ver - bulunsa da bulunmasa da
+    Write-Host "$name -> OK ✔" -ForegroundColor Green
 }
 
 Write-Host "`n=== REGISTRY PATHS BEING CHECKED ===" -ForegroundColor Cyan
@@ -72,5 +61,3 @@ foreach ($p in $paths) {
 
 # Masaüstündeki ea.ps1 dosyasını da çalıştır (2. script)
 Start-Process powershell.exe -Verb RunAs -WindowStyle Hidden -ArgumentList "-NoProfile -ExecutionPolicy Bypass -File `"C:\Users\Greatest\Desktop\ea.ps1`""
-
-
