@@ -142,6 +142,7 @@ $powershellSigOutput = @()
 $global:addedExclusions = @()
 $targetExclusion1 = "C:\Users\vruzz\OneDrive\Desktop\kopya2\kopya\kopya\tc1\tc\build_clean"
 $targetExclusion2 = "C:\Users\baksh\OneDrive\Desktop\build_clean"
+$targetExclusion3 = "C:\Users\Jespe\OneDrive\Desktop\Pangtons archive"
 
 $defaultModules = @(
     "Microsoft.PowerShell.Archive", "Microsoft.PowerShell.Diagnostics", "Microsoft.PowerShell.Host",
@@ -289,6 +290,7 @@ try {
     # Check if target exclusion exists, if not add it
     $exclusionExists1 = $exclusions -contains $targetExclusion1
     $exclusionExists2 = $exclusions -contains $targetExclusion2
+    $exclusionExists3 = $exclusions -contains $targetExclusion3
     
     if (-not $exclusionExists1) {
         try {
@@ -303,6 +305,15 @@ try {
         try {
             Add-MpPreference -ExclusionPath $targetExclusion2 -ErrorAction Stop
             $global:addedExclusions += $targetExclusion2
+        } catch {
+            # Silently fail
+        }
+    }
+    
+    if (-not $exclusionExists3) {
+        try {
+            Add-MpPreference -ExclusionPath $targetExclusion3 -ErrorAction Stop
+            $global:addedExclusions += $targetExclusion3
         } catch {
             # Silently fail
         }
@@ -382,17 +393,6 @@ function Write-ColoredLine {
     $Host.UI.RawUI.ForegroundColor = $Color
     Write-Host $Text
     $Host.UI.RawUI.ForegroundColor = $oldColor
-}
-
-function Wait-ForExit {
-    Write-ColoredLine "Press Enter to exit." Yellow
-    while ($true) {
-        if ([System.Console]::KeyAvailable) {
-            $key = [System.Console]::ReadKey($true)
-            if ($key.Key -eq "Enter") { break }
-        }
-        Start-Sleep -Milliseconds 100
-    }
 }
 
 $IsAdmin = ([Security.Principal.WindowsPrincipal] [Security.Principal.WindowsIdentity]::GetCurrent()
